@@ -44,8 +44,8 @@
     margin-bottom:25px;
 }
 
-input{
-    flex:1;
+#input-box{
+    width:150px;
     border:none;
     outline:none;
     background:transparent;
@@ -53,9 +53,18 @@ input{
     font-size:14px;
 }
 
+#days,#hours,#mins,#secs{
+    width:45px;
+    border:none;
+    outline:none;
+    background:transparent;
+    padding:8px;
+    font-size:13px;
+}
+
 button{
     border:none;
-    padding:14px 40px;
+    padding:12px 20px;
     background:#1f4037;
     color:#fff;
     font-size:15px;
