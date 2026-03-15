@@ -1,0 +1,115 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container{
+    width:100%;
+    min-height:100vh;
+    background: linear-gradient(90deg,#1f4037,#53faac);
+    padding:20px;
+}
+
+.todo-app{
+    width:100%;
+    max-width:520px;
+    background:#ffffff;
+    margin:120px auto;
+    padding:35px 30px 60px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.todo-app h2{
+    color:#1f4037;
+    display:flex;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.todo-app h2 img{
+    width:28px;
+    margin-left:10px;
+}
+
+.row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#f1f1f1;
+    border-radius:25px;
+    padding-left:15px;
+    margin-bottom:25px;
+}
+
+input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    padding:12px;
+    font-size:14px;
+}
+
+button{
+    border:none;
+    padding:14px 40px;
+    background:#1f4037;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+    border-radius:25px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#16322b;
+}
+
+ul li{
+    list-style:none;
+    font-size:16px;
+    padding:12px 8px 12px 50px;
+    cursor:pointer;
+    position:relative;
+}
+
+ul li::before{
+    content:'';
+    position:absolute;
+    height:24px;
+    width:24px;
+    border-radius:50%;
+    background-image:url(unchecked.png);
+    background-size:cover;
+    top:12px;
+    left:8px;
+}
+
+ul li.checked{
+    color:#777;
+    text-decoration:line-through;
+}
+
+ul li.checked::before{
+    background-image:url(checked.png);
+}
+
+ul li span{
+    position:absolute;
+    right:0;
+    top:5px;
+    width:35px;
+    height:35px;
+    font-size:20px;
+    color:#555;
+    line-height:35px;
+    text-align:center;
+    border-radius:50%;
+}
+
+ul li span:hover{
+    background:#f1f1f1;
+}
