@@ -91,20 +91,22 @@ ul li::before{
     height:24px;
     width:24px;
     border-radius:50%;
-    background-image:url(unchecked.png);
+    background-image:url(unchecked.png); /* default */
     background-size:cover;
     top:12px;
     left:8px;
 }
 
-ul li.checked{
-    color:#777;
-    text-decoration:line-through;
-}
-
+/* ✅ completed */
 ul li.checked::before{
     background-image:url(checked.png);
 }
+
+/* 🔴 expired */
+ul li.expired::before{
+    background-image:url(red1.png);
+}
+
 
 ul li span{
     position:absolute;

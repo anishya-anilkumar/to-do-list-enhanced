@@ -10,10 +10,10 @@ function addTask(){
     if(inputBox.value === ''){
         alert("Please enter a task!");
     }
-
     else{
 
         let li = document.createElement("li");
+
         let taskText = inputBox.value;
         let days = parseInt(daysInput.value) || 0;
         let hours = parseInt(hoursInput.value) || 0;
@@ -30,16 +30,20 @@ function addTask(){
                         + mins + "m "
                         + secs + "s)";
 
-            
             let totalSeconds = days*86400 + hours*3600 + mins*60 + secs;
 
-            
             setTimeout(function(){
-                alert("Time over for task: " + taskText);
+
+                // ❗ Only mark expired if NOT completed
+                if(!li.classList.contains("checked")){
+                    li.classList.add("expired");
+                    alert("Time over for task: " + taskText);
+                }
+
             }, totalSeconds * 1000);
         }
 
-        li.innerHTML = inputBox.value + timerText;
+        li.innerHTML = taskText + timerText;
 
         listContainer.appendChild(li);
 
@@ -60,7 +64,14 @@ function addTask(){
 listContainer.addEventListener("click", function(e){
 
     if(e.target.tagName === "LI"){
+
         e.target.classList.toggle("checked");
+
+        // ✅ If completed → remove expired
+        if(e.target.classList.contains("checked")){
+            e.target.classList.remove("expired");
+        }
+
         saveData();
     }
 
@@ -70,13 +81,3 @@ listContainer.addEventListener("click", function(e){
     }
 
 }, false);
-
-function saveData(){
-    localStorage.setItem("data", listContainer.innerHTML);
-}
-
-function showTask(){
-    listContainer.innerHTML = localStorage.getItem("data");
-}
-
-showTask();
